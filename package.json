@@ -1,0 +1,16 @@
+{
+  "name": "AS Douan",
+  "version": "1.0.0",
+  "description": "🏋️ Application de gestion de salle de sport en Java Swing",
+  "keywords": [
+    "java",
+    "swing",
+    "gym",
+    "management",
+    "mysql",
+    "jdbc"
+  ],
+  "author": "AS Douan",
+  "license": "MIT"
+}
+
