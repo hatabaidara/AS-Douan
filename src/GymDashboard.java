@@ -39,7 +39,7 @@ public class GymDashboard extends JFrame {
     private MemberDAO dao = new MemberDAO();
 
     public GymDashboard() {
-        setTitle("🏋️ Gestion Salle de Sport - GymPro");
+        setTitle("🏋️ AS Douan - Gestion de Salle de Sport");
         setSize(1100, 750);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -106,7 +106,7 @@ public class GymDashboard extends JFrame {
         panel.setPreferredSize(new Dimension(0, 60));
         panel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 12));
 
-        JLabel title = new JLabel("🏋️ GymPro - Gestion de Salle de Sport");
+        JLabel title = new JLabel("🏋️ AS Douan - Gestion de Salle de Sport");
         title.setFont(new Font("Segoe UI", Font.BOLD, 22));
         title.setForeground(Color.WHITE);
         panel.add(title);

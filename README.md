@@ -1,4 +1,4 @@
-# Application de Gestion de Salle de Sport - GymPro
+# 🏋️ AS Douan - Application de Gestion de Salle de Sport
 
 ## Description
 Application Java Swing pour gérer les membres et paiements d'une salle de sport. Inclut inscription, CRUD, recherche, photos, paiements mensuels, alertes de retard et statistiques.
