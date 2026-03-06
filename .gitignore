@@ -1,0 +1,36 @@
+# IDE
+.idea/
+*.iml
+out/
+*.class
+
+# Build
+target/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven
+pom.xml.tag
+pom.xml.release.backup
+pom.xml.versionsBackup
+pom.xml.next
+
+# Gradle
+.gradle/
+
+# Database
+*.db
+*.sqlite
+
+# CSV exports
+*.csv
+
+# Photos
+photos/
+
+# Logs
+*.log
+
