@@ -11,7 +11,7 @@ public class DatabaseConnection {
     // Paramètres de connexion MySQL
     private static final String URL = "jdbc:mysql://localhost:3306/gym_db?useSSL=false&serverTimezone=UTC";
     private static final String USER = "root";
-    private static final String PASSWORD = ""; // Mettez votre mot de passe MySQL ici
+    private static final String PASSWORD = "Douan2026!"; // Mettez votre mot de passe MySQL ici
 
     /**
      * Retourne une connexion active à la base de données.
