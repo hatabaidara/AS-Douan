@@ -91,7 +91,7 @@ public class PaymentPanel extends JPanel {
 
         // Statut
         panel.add(createLabel("Statut :"));
-        cbStatus = new JComboBox<>(new String[]{"Payé", "En retard", "À venir"});
+        cbStatus = new JComboBox<>(new String[]{"Paye", "En retard", "A venir"});
         cbStatus.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         cbStatus.setMaximumSize(new Dimension(310, 32));
         cbStatus.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -273,7 +273,12 @@ public class PaymentPanel extends JPanel {
                 resetForm();
                 loadTableData();
             } else {
-                JOptionPane.showMessageDialog(SwingUtilities.getWindowAncestor(this), "❌ Erreur.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(
+                    SwingUtilities.getWindowAncestor(this),
+                    buildDaoErrorMessage("Erreur lors de l'ajout du paiement."),
+                    "Erreur",
+                    JOptionPane.ERROR_MESSAGE
+                );
             }
         });
     }
@@ -299,7 +304,12 @@ public class PaymentPanel extends JPanel {
                 resetForm();
                 loadTableData();
             } else {
-                JOptionPane.showMessageDialog(SwingUtilities.getWindowAncestor(this), "❌ Erreur.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(
+                    SwingUtilities.getWindowAncestor(this),
+                    buildDaoErrorMessage("Erreur lors de la modification du paiement."),
+                    "Erreur",
+                    JOptionPane.ERROR_MESSAGE
+                );
             }
         });
     }
@@ -314,7 +324,12 @@ public class PaymentPanel extends JPanel {
                     resetForm();
                     loadTableData();
                 } else {
-                    JOptionPane.showMessageDialog(SwingUtilities.getWindowAncestor(this), "❌ Erreur.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(
+                        SwingUtilities.getWindowAncestor(this),
+                        buildDaoErrorMessage("Erreur lors de la suppression du paiement."),
+                        "Erreur",
+                        JOptionPane.ERROR_MESSAGE
+                    );
                 }
             });
         }
@@ -375,6 +390,14 @@ public class PaymentPanel extends JPanel {
             return false;
         }
         return true;
+    }
+
+    private String buildDaoErrorMessage(String fallback) {
+        String details = dao.getLastError();
+        if (details == null || details.trim().isEmpty()) {
+            return "❌ " + fallback;
+        }
+        return "❌ " + fallback + "\n\nDétail technique:\n" + details;
     }
 
     private void showLatePayments() {

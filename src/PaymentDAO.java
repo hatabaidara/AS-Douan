@@ -5,16 +5,31 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Data Access Object (DAO) pour les opérations CRUD sur les paiements.
- * Inclut détection des retards et statistiques mensuelles.
+ * Data Access Object (DAO) pour les operations CRUD sur les paiements.
  */
 public class PaymentDAO {
+
+    private String lastError;
+
+    public String getLastError() {
+        return lastError;
+    }
+
+    private void clearError() {
+        lastError = null;
+    }
+
+    private void setError(SQLException e, String operation) {
+        lastError = operation + " | SQLState=" + e.getSQLState() + " | Code=" + e.getErrorCode() + " | " + e.getMessage();
+        e.printStackTrace();
+    }
 
     /**
      * Ajoute un nouveau paiement.
      */
     public boolean addPayment(Payment p) {
         String sql = "INSERT INTO paiements (member_id, amount, status, mode, month, date) VALUES (?, ?, ?, ?, ?, ?)";
+        clearError();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, p.getMemberId());
@@ -25,16 +40,17 @@ public class PaymentDAO {
             ps.setString(6, p.getDate());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            e.printStackTrace();
+            setError(e, "Ajout paiement");
             return false;
         }
     }
 
     /**
-     * Met à jour un paiement.
+     * Met a jour un paiement.
      */
     public boolean updatePayment(Payment p) {
         String sql = "UPDATE paiements SET amount=?, status=?, mode=?, month=?, date=? WHERE id=?";
+        clearError();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setDouble(1, p.getAmount());
@@ -45,7 +61,7 @@ public class PaymentDAO {
             ps.setInt(6, p.getId());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            e.printStackTrace();
+            setError(e, "Modification paiement");
             return false;
         }
     }
@@ -55,22 +71,24 @@ public class PaymentDAO {
      */
     public boolean deletePayment(int id) {
         String sql = "DELETE FROM paiements WHERE id=?";
+        clearError();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
-            e.printStackTrace();
+            setError(e, "Suppression paiement");
             return false;
         }
     }
 
     /**
-     * Récupère tous les paiements.
+     * Recupere tous les paiements.
      */
     public List<Payment> getAllPayments() {
         List<Payment> payments = new ArrayList<>();
         String sql = "SELECT * FROM paiements ORDER BY id DESC";
+        clearError();
         try (Connection conn = DatabaseConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
@@ -78,7 +96,7 @@ public class PaymentDAO {
                 payments.add(extractPayment(rs));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            setError(e, "Chargement paiements");
         }
         return payments;
     }
@@ -89,6 +107,7 @@ public class PaymentDAO {
     public List<Payment> searchPayments(String keyword) {
         List<Payment> payments = new ArrayList<>();
         String sql = "SELECT p.*, m.nom, m.prenom FROM paiements p JOIN membres m ON p.member_id = m.id WHERE m.nom LIKE ? OR m.prenom LIKE ? OR p.status LIKE ? ORDER BY p.id DESC";
+        clearError();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             String pattern = "%" + keyword + "%";
@@ -100,18 +119,19 @@ public class PaymentDAO {
                 payments.add(extractPayment(rs));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            setError(e, "Recherche paiements");
         }
         return payments;
     }
 
     /**
-     * Détecte les paiements en retard (non payés pour le mois actuel).
+     * Detecte les paiements en retard (non payes pour le mois actuel).
      */
     public List<Payment> getLatePayments() {
         List<Payment> late = new ArrayList<>();
         String currentMonth = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM"));
-        String sql = "SELECT * FROM paiements WHERE month = ? AND status != 'Payé'";
+        String sql = "SELECT * FROM paiements WHERE month = ? AND LOWER(status) NOT LIKE 'pay%'";
+        clearError();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, currentMonth);
@@ -120,27 +140,33 @@ public class PaymentDAO {
                 late.add(extractPayment(rs));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            setError(e, "Detection retards");
         }
         return late;
     }
 
     /**
-     * Statistiques mensuelles : total payé, en retard, etc.
+     * Statistiques mensuelles : total paye, en retard, etc.
      */
     public String getMonthlyStats() {
         String currentMonth = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM"));
         String sql = "SELECT status, COUNT(*) as count, SUM(amount) as total FROM paiements WHERE month = ? GROUP BY status";
         StringBuilder stats = new StringBuilder("Statistiques pour " + currentMonth + ":\n");
+        clearError();
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, currentMonth);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
-                stats.append(rs.getString("status")).append(": ").append(rs.getInt("count")).append(" paiements, Total: ").append(rs.getDouble("total")).append(" DH\n");
+                stats.append(rs.getString("status"))
+                    .append(": ")
+                    .append(rs.getInt("count"))
+                    .append(" paiements, Total: ")
+                    .append(rs.getDouble("total"))
+                    .append(" DH\n");
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            setError(e, "Stats mensuelles");
         }
         return stats.toString();
     }

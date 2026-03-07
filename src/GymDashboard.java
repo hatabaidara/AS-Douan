@@ -394,7 +394,12 @@ public class GymDashboard extends JFrame {
                 resetForm();
                 loadTableData();
             } else {
-                JOptionPane.showMessageDialog(SwingUtilities.getWindowAncestor(this), "❌ Erreur lors de l'ajout.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(
+                    SwingUtilities.getWindowAncestor(this),
+                    buildDaoErrorMessage("Erreur lors de l'ajout."),
+                    "Erreur",
+                    JOptionPane.ERROR_MESSAGE
+                );
             }
         });
     }
@@ -424,7 +429,12 @@ public class GymDashboard extends JFrame {
                 resetForm();
                 loadTableData();
             } else {
-                JOptionPane.showMessageDialog(SwingUtilities.getWindowAncestor(this), "❌ Erreur lors de la modification.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(
+                    SwingUtilities.getWindowAncestor(this),
+                    buildDaoErrorMessage("Erreur lors de la modification."),
+                    "Erreur",
+                    JOptionPane.ERROR_MESSAGE
+                );
             }
         });
     }
@@ -445,10 +455,23 @@ public class GymDashboard extends JFrame {
                     resetForm();
                     loadTableData();
                 } else {
-                    JOptionPane.showMessageDialog(SwingUtilities.getWindowAncestor(this), "❌ Erreur lors de la suppression.", "Erreur", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(
+                        SwingUtilities.getWindowAncestor(this),
+                        buildDaoErrorMessage("Erreur lors de la suppression."),
+                        "Erreur",
+                        JOptionPane.ERROR_MESSAGE
+                    );
                 }
             });
         }
+    }
+
+    private String buildDaoErrorMessage(String fallback) {
+        String details = dao.getLastError();
+        if (details == null || details.trim().isEmpty()) {
+            return "❌ " + fallback;
+        }
+        return "❌ " + fallback + "\n\nDétail technique:\n" + details;
     }
 
     /**

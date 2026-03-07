@@ -1,0 +1,132 @@
+﻿:root {
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --ink: #17212b;
+  --muted: #5f6b7a;
+  --brand: #145da0;
+  --ok: #177245;
+  --danger: #a92020;
+  --line: #d7dfe8;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Segoe UI, Tahoma, sans-serif;
+  background: linear-gradient(120deg, #eef4fb, #f9fbff);
+  color: var(--ink);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--brand);
+  color: #fff;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.pill {
+  background: rgba(255,255,255,0.2);
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  min-width: 0;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  color: var(--muted);
+}
+.form-grid input,
+.form-grid select {
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.actions {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: var(--brand);
+  color: white;
+  cursor: pointer;
+}
+button.delete {
+  background: var(--danger);
+}
+button.secondary {
+  background: #5b6d7f;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+.search-row input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 6px;
+  text-align: left;
+}
+th {
+  background: #edf3fa;
+}
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,90 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AS Douan - Web</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>AS Douan - Gestion Salle (Web)</h1>
+    <span id="health" class="pill">API...</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>Membres</h2>
+      <form id="memberForm" class="form-grid">
+        <input type="hidden" id="memberId">
+        <label>Nom<input id="mNom" required></label>
+        <label>Prenom<input id="mPrenom" required></label>
+        <label>Telephone<input id="mTel" required></label>
+        <label>Mensualite<input id="mMens" type="number" step="0.01" required></label>
+        <label>Photo (chemin)<input id="mPhoto"></label>
+        <div class="actions">
+          <button type="submit">Enregistrer</button>
+          <button type="button" id="memberReset">Reset</button>
+        </div>
+      </form>
+
+      <div class="search-row">
+        <input id="memberSearch" placeholder="Recherche membre...">
+        <button id="memberRefresh">Actualiser</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Licence</th><th>Nom</th><th>Prenom</th><th>Telephone</th><th>Mensualite</th><th>Date</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="memberRows"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>Paiements</h2>
+      <form id="paymentForm" class="form-grid">
+        <input type="hidden" id="paymentId">
+        <label>ID Membre<input id="pMemberId" type="number" required></label>
+        <label>Montant<input id="pAmount" type="number" step="0.01" required></label>
+        <label>Statut
+          <select id="pStatus">
+            <option>Paye</option>
+            <option>En retard</option>
+            <option>A venir</option>
+          </select>
+        </label>
+        <label>Mode<input id="pMode" required></label>
+        <label>Mois (YYYY-MM)<input id="pMonth" required></label>
+        <div class="actions">
+          <button type="submit">Enregistrer</button>
+          <button type="button" id="paymentReset">Reset</button>
+        </div>
+      </form>
+
+      <div class="search-row">
+        <input id="paymentSearch" placeholder="Recherche paiement...">
+        <button id="paymentRefresh">Actualiser</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Membre</th><th>Montant</th><th>Statut</th><th>Mode</th><th>Mois</th><th>Date</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="paymentRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="msg">
+    <p id="msgText"></p>
+    <form method="dialog"><button>Fermer</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
